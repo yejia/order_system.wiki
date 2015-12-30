@@ -1,0 +1,12 @@
+This order system is implemented with state machine supported workflow. The workflow controls the states of the order and the items in the order, what actions can be applied by what roles when the order is in a certain action, the next state and available roles and actions. Two type of orders, product order and service order, are implemented as examples. This order system can be used as middleware in various order centers in ecommerce platforms. 
+
+This order system helps you manage the delicate and complex part of your order centers such as the state transitioning, while you can keep other info such as shipping address in your own order centers. It is particularly suited for Chinese eCommerce platforms, where there are very complex refund and return workflows. 
+
+The order system also supports commodity snapshot feature. And the snapshot class can be passed by the external order center into the order system. 
+
+Two types of order systems (product order--buying of physical product such as yoga mat, service order--buying of service such as yoga training) are implemented in the order system as examples. Their state machines can be viewed through their table creating sql files: https://github.com/yejia/order_system/blob/master/product_order/sql/product_order.sql
+https://github.com/yejia/order_system/blob/master/service_order/sql/order_state_machine.sql
+
+The state machine table supports merging of several states together, for example, ('P', 'item finished refund', 'FP,FS,HS,ST', 'WR', 'FR', 'refund_finished'), this has merged "FP", "FS", "HS", "ST" together so you don't have to create several rows in the database table. 
+
+The state machine table also supports wildcard '*', which matches to any state. 
