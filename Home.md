@@ -10,3 +10,5 @@ https://github.com/yejia/order_system/blob/master/service_order/sql/order_state_
 The state machine table supports merging of several states together, for example, ('P', 'item finished refund', 'FP,FS,HS,ST', 'WR', 'FR', 'refund_finished'), this has merged "FP", "FS", "HS", "ST" together so you don't have to create several rows in the database table. 
 
 The state machine table also supports wildcard '*', which matches to any state. 
+
+The display (for example, link or button) of actions on the order centers can be automatically generated based on django template system. If no custom template is provided for a specific action, the default one is used. 
