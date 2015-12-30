@@ -11,4 +11,8 @@ The state machine table supports merging of several states together, for example
 
 The state machine table also supports wildcard '*', which matches to any state. 
 
-The display (for example, link or button) of actions on the order centers can be automatically generated based on django template system. If no custom template is provided for a specific action, the default one is used. 
+The display (for example, link or button) of actions on the order centers can be automatically generated based on django template system. If no custom template is provided for a specific action, the default one is used.
+
+When order center uses this order system, it can call Order_System.get_status(order_id) to get the status of order, items and so on, including actions available to each role now. Action on the order system can be done by Order_System.goto_next(order_id, role, order_action, item_action, item_id, **kwargs). 
+
+This order system support different types of orders. You can get your type of Order_System by: get_order_system(order_type)
