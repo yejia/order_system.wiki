@@ -17,29 +17,3 @@ When order center uses this order system, it can call `Order_System.get_status(o
 
 This order system support different types of orders. You can get your type of Order_System by: `get_order_system(order_type)`
 
-
-+----+---------------+---------------------------------------+---------------+------------+----------------------------+
-| id | operator_role | action                                | current_state | next_state | post_action                |
-+----+---------------+---------------------------------------+---------------+------------+----------------------------+
-|  1 | B             | create order                          |               | WP         | order_created              |
-|  2 | B             | cancel order                          | WP            | CT         |                            |
-|  3 | B             | make payment                          | WP            | WP         |                            |
-|  4 | S             | change shipping fee                   | WP            | WP         |                            |
-|  5 | P             | no payment                            | WP            | CT         |                            |
-|  6 | P             | payment successful                    | WP            | FP         | order_paid                 |
-|  7 | S             | ship the order                        | FP            | FS         | order_shipped              |
-|  8 | S             | change shipping addr                  | FP            | FP         |                            |
-|  9 | B             | confirm reception of order            | FS            | ST         | transaction_successful     |
-| 10 | P             | auto ack reception of order           | FS            | ST         | transaction_successful     |
-| 11 | B             | extend auto acking reception of order | FS            | FS         | buyer_extend_shipping_ack  |
-| 12 | S             | extend auto acking reception of order | FS            | FS         | seller_extend_shipping_ack |
-| 13 | P             | all items done with refund            | ST            | WA         |                            |
-| 14 | P             | no refund request                     | ST            | WA         |                            |
-| 15 | P             | finished accounting                   | WA            | FA         |                            |
-| 16 | P             | all items refunded                    | ST,FS,FP      | CT         |                            |
-| 17 | P             | processing refund                     | FP            | HS         |                            |
-| 18 | P             | no more open refund                   | FS            | ST         | transaction_successful     |
-| 19 | P             | no more open refund                   | ST            | WA         |                            |
-| 20 | P             | item finished refund                  | HS            | FP         |                            |
-+----+---------------+---------------------------------------+---------------+------------+----------------------------+
-
