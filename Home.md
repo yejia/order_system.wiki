@@ -6,6 +6,9 @@ The order system also supports commodity snapshot feature. And the snapshot clas
 
 Two types of order systems (product order--buying of physical product such as yoga mat, service order--buying of service such as yoga training) are implemented in the order system as examples. Their state machines can be viewed through their table creating sql files: https://github.com/yejia/order_system/blob/master/product_order/sql/product_order.sql
 https://github.com/yejia/order_system/blob/master/service_order/sql/order_state_machine.sql
+Or you can better view them at:
+https://github.com/yejia/order_system/blob/master/product_order/state_machines.txt
+https://github.com/yejia/order_system/blob/master/service_order/state_machines.txt
 
 The state machine table supports merging of several states together, for example, ('P', 'item finished refund', 'FP,FS,HS,ST', 'WR', 'FR', 'refund_finished'), this has merged "FP", "FS", "HS", "ST" together so you don't have to create several rows in the database table. 
 
