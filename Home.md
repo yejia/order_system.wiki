@@ -4,11 +4,11 @@ This order system helps you manage the delicate and complex part of your order c
 
 The order system also supports commodity snapshot feature. And the snapshot class can be passed by the external order center into the order system. 
 
-Two types of order systems (product order--buying of physical product such as yoga mat, service order--buying of service such as yoga training) are implemented in the order system as examples. Their state machines can be viewed through their table creating sql files: https://github.com/yejia/order_system/blob/master/product_order/sql/product_order.sql
-https://github.com/yejia/order_system/blob/master/service_order/sql/order_state_machine.sql
-Or you can better view them at:
+Two types of order systems (product order--buying of physical product such as yoga mat, service order--buying of service such as yoga training) are implemented in the order system as examples. Their state machines can be viewed at:
 https://github.com/yejia/order_system/blob/master/product_order/state_machines.txt
 https://github.com/yejia/order_system/blob/master/service_order/state_machines.txt
+
+The database can be initialized by these state machines. It is easy to do so in django by creating fixtures.
 
 As you can see from above examples, the state machine table supports merging of several states together. For example, for this entry: ('P', 'item finished refund', 'FP,FS,HS,ST', 'WR', 'FR', 'refund_finished'), this has merged "FP", "FS", "HS", "ST" states together so you don't have to create several rows in the database table. 
 
