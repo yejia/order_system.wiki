@@ -14,7 +14,7 @@ The database can be initialized by these state machines. It is easy to do so in 
 
 As you can see from above examples, the state machine table supports **merging of several states** together. For example, for this entry: ('P', 'item finished refund', 'FP,FS,HS,ST', 'WR', 'FR', 'refund_finished'), this has merged "FP", "FS", "HS", "ST" states together so you don't have to create several rows in the database table. 
 
-The state machine table also supports **wildcard '*'**, which matches to any state. 
+The state machine table also supports **wildcard '*'**, which matches any state. 
 
 Webapps of order centers can be built with this easy order system as the middleware. The **web display** (for example, link or button) of actions available to the entities (orders or items in the orders) on the order centers can be automatically generated and displayed using django templates. If no custom template is provided for a specific action, the default one is used.
 
